@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitation · Quatre Lois</title>
+<style>
+body{margin:0;background:#1C7048;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+main{max-width:420px;margin:0 auto;padding:48px 24px}
+small{display:block;font-weight:700;font-size:15px}
+h1{font-size:30px;line-height:1.15;margin:6px 0 16px}
+p{margin:0 0 16px;font-size:17px}
+#code{font-size:30px;font-weight:800;letter-spacing:2px;background:#fff;color:#17140B;border-radius:16px;padding:16px;text-align:center;margin:8px 0 20px}
+a.bouton{display:block;text-align:center;font-weight:800;font-size:17px;text-decoration:none;border-radius:16px;padding:16px;margin:0 0 12px}
+#ouvrir{background:#17140B;color:#fff}
+#installer{border:2px solid #fff;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<small>Quatre Lois · Livret d’affermissement</small>
+<h1>Vous êtes invité dans un groupe</h1>
+<p id="texte">Ouvrez l’application pour rejoindre le groupe. Si elle ne le fait pas toute seule, saisissez ce code dans « Mon groupe ».</p>
+<div id="code" hidden></div>
+<a class="bouton" id="ouvrir" href="#">Ouvrir l’application</a>
+<a class="bouton" id="installer" href="https://play.google.com/store/apps/details?id=com.cpc.quatrelois">Installer l’application</a>
+</main>
+<script>
+(function () {
+  var trouve = (location.hash + location.search).toUpperCase().match(/VIE-[A-Z0-9]{6}(?![A-Z0-9])/);
+  var ouvrir = document.getElementById('ouvrir');
+  if (!trouve) {
+    document.getElementById('texte').textContent = 'Ce lien est incomplet. Demandez le code du groupe à la personne qui vous invite.';
+    ouvrir.hidden = true;
+    return;
+  }
+  var code = trouve[0];
+  var boite = document.getElementById('code');
+  boite.textContent = code;
+  boite.hidden = false;
+  var android = /Android/i.test(navigator.userAgent);
+  // Sur Android, ce lien ouvre l'application, ou sa fiche du magasin si elle n'est pas installée.
+  var lien = android
+    ? 'intent://rejoindre/' + code + '#Intent;scheme=quatrelois;package=com.cpc.quatrelois;end'
+    : 'quatrelois://rejoindre/' + code;
+  ouvrir.href = lien;
+  if (android) location.href = lien;
+})();
+</script>
+</body>
+</html>
